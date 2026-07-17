@@ -1,113 +1,122 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz 1 CPC 31 - Professor Moreira</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#eef3f8;color:#142033}
+.app{max-width:720px;margin:auto;min-height:100vh;background:#f8fafc}
+header{background:linear-gradient(135deg,#0b1f3a,#173f70);color:#fff;text-align:center;padding:18px}
+header h1{font-size:20px;margin:0 0 6px}header p{margin:0;color:#dce7f5}
+.progresso{height:9px;background:#dbe3ed}.progresso div{height:100%;width:0;background:#f4c542;transition:.3s}
+main{padding:12px}.tela{display:none}.ativa{display:block}
+.card{background:#fff;border-radius:18px;padding:17px;box-shadow:0 8px 22px #0002}
+.centro{text-align:center}.selo{display:inline-block;background:#f4c542;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:bold}
+h2{color:#0b1f3a}.numero{font-weight:bold;color:#173f70;margin-bottom:10px}
+.enunciado{font-size:18px;font-weight:bold;line-height:1.5;margin-bottom:14px}
+.alt{width:100%;padding:13px;margin:7px 0;border:2px solid #d3dce8;border-radius:13px;background:#fff;text-align:left;font-size:16px}
+.alt.sel{border-color:#173f70;background:#eaf2fb}.alt.ok{border-color:#198754;background:#e8f7ef}.alt.no{border-color:#c0392b;background:#fdeceb}
+.com{display:none;margin-top:14px;padding:13px;border-radius:10px;line-height:1.5}.com.show{display:block}.com.ok{background:#e8f7ef;border-left:5px solid #198754}.com.no{background:#fdeceb;border-left:5px solid #c0392b}
+.botoes{display:flex;gap:8px;margin-top:16px}.btn{flex:1;border:0;border-radius:11px;padding:13px;font-weight:bold}
+.azul{background:#173f70;color:#fff}.amarelo{background:#f4c542}.cinza{background:#dfe7f0}.btn:disabled{opacity:.45}
+.nota{font-size:52px;font-weight:bold;color:#173f70}.item{padding:11px;margin:8px 0;background:#eef3f8;border-radius:9px;text-align:left}
+.item.ok{border-left:5px solid #198754}.item.no{border-left:5px solid #c0392b}
+@media(max-width:480px){.enunciado{font-size:17px}.alt{font-size:15px}main{padding:9px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><h1>Curso de Contabilidade – Professor Moreira</h1><p>CPC 31 – Ativo Não Circulante Mantido para Venda</p></header>
+<div class="progresso"><div id="barra"></div></div>
+<main>
 
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
-  >
+<section id="inicio" class="tela ativa">
+<div class="card centro">
+<span class="selo">TREINAMENTO PESADO</span>
+<h2>Quiz 1 – CPC 31</h2>
+<p>10 questões inéditas no estilo FGV, com comentário imediato.</p>
+<button class="btn azul" onclick="iniciar()">COMEÇAR</button>
+</div>
+</section>
 
-  <title>Quiz 1 CPC 31 | Professor Moreira</title>
+<section id="quiz" class="tela">
+<div class="card">
+<div id="numero" class="numero"></div>
+<div id="enunciado" class="enunciado"></div>
+<div id="alternativas"></div>
+<div id="comentario" class="com"></div>
+<div class="botoes">
+<button id="voltar" class="btn cinza" onclick="anterior()">Voltar</button>
+<button id="confirmar" class="btn amarelo" onclick="confirmar()">Confirmar</button>
+<button id="avancar" class="btn azul" onclick="proxima()" disabled>Avançar</button>
+</div>
+</div>
+</section>
 
-  <style>
-    :root {
-      --azul-escuro: #0b1f3a;
-      --azul: #123a69;
-      --amarelo: #f4c542;
-      --verde: #1f9d55;
-      --vermelho: #c0392b;
-      --cinza: #eef2f7;
-      --branco: #ffffff;
-      --texto: #152238;
-    }
+<section id="resultado" class="tela">
+<div class="card centro">
+<span class="selo">RESULTADO FINAL</span>
+<h2>Quiz concluído!</h2>
+<div id="nota" class="nota"></div>
+<div id="percentual"></div>
+<p id="mensagem"></p>
+<div class="botoes">
+<button class="btn cinza" onclick="inicio()">Início</button>
+<button class="btn azul" onclick="iniciar()">Reiniciar</button>
+</div>
+<div id="detalhes"></div>
+</div>
+</section>
 
-    * {
-      box-sizing: border-box;
-    }
+</main>
+</div>
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: Arial, Helvetica, sans-serif;
-      background: linear-gradient(
-        180deg,
-        var(--azul-escuro),
-        #071221
-      );
-      color: var(--texto);
-    }
+<script>
+const q=[
+["Uma entidade decidiu vender uma máquina utilizada na produção. Em 31/12/X1, a administração aprovou formalmente um plano de venda, iniciou a procura de compradores e espera concluir a negociação em até oito meses. Nessa data, a máquina deverá ser classificada como:",["Ativo intangível.","Investimento.","Ativo não circulante mantido para venda.","Estoque."],2,"A máquina atende aos critérios de classificação como ativo não circulante mantido para venda: plano formal, procura ativa por comprador e venda esperada em até um ano."],
+["Após a classificação de um ativo como mantido para venda, a entidade deverá:",["Continuar reconhecendo a depreciação normalmente.","Suspender a depreciação do ativo.","Reavaliar o ativo mensalmente.","Transferir o ativo obrigatoriamente para estoques."],1,"A depreciação deve ser suspensa a partir da classificação como mantido para venda."],
+["Uma máquina possui valor contábil de R$ 900.000 e valor justo líquido das despesas de venda de R$ 860.000. O valor de apresentação do ativo será:",["R$ 900.000.","R$ 860.000.","R$ 880.000.","R$ 920.000."],1,"O CPC 31 determina a mensuração pelo menor entre o valor contábil e o valor justo líquido das despesas de venda."],
+["Assinale a condição que não é compatível com a classificação de um ativo como mantido para venda:",["O ativo está disponível para venda imediata.","A venda é altamente provável.","A administração iniciou um programa ativo para localizar comprador.","A entidade pretende manter o ativo por prazo indeterminado."],3,"A intenção de manter o ativo por prazo indeterminado é incompatível com a classificação como mantido para venda."],
+["A perda decorrente da redução do ativo ao valor justo líquido das despesas de venda deve ser reconhecida:",["Somente em nota explicativa.","Diretamente no patrimônio líquido.","No resultado do período.","Como reserva de capital."],2,"A perda deve ser reconhecida no resultado do período."],
+["Uma empresa planeja vender um prédio daqui a três anos, sem circunstância excepcional que justifique esse prazo. De acordo com o CPC 31, o prédio:",["Deve ser classificado como mantido para venda.","Não deve ser classificado como mantido para venda.","Deve ser baixado imediatamente.","Deve ser registrado como estoque."],1,"Em regra, a venda deve ser concluída em até um ano. Sem circunstância excepcional, o prazo de três anos impede a classificação."],
+["O prazo normalmente esperado para a conclusão da venda de um ativo classificado como mantido para venda é:",["Três meses.","Seis meses.","Um ano.","Dois anos."],2,"A venda deve ser altamente provável e normalmente concluída em até um ano."],
+["O valor justo líquido das despesas de venda corresponde:",["Ao custo histórico menos a depreciação acumulada.","Ao valor justo menos as despesas de venda.","Ao valor de uso do ativo.","Ao custo de reposição."],1,"É o valor justo deduzido das despesas incrementais diretamente atribuíveis à venda."],
+["Quando um ativo deixa de atender aos critérios de classificação como mantido para venda, a entidade deve:",["Manter a classificação até a venda.","Retirar o ativo da classificação de mantido para venda.","Baixar o ativo integralmente.","Transferir o ativo para estoques."],1,"O ativo deve deixar essa classificação e retornar à categoria contábil apropriada."],
+["Uma operação descontinuada é um componente da entidade que foi alienado ou classificado como mantido para venda e que:",["Representa qualquer ativo individual vendido.","Representa importante linha separada de negócios ou área geográfica de operações.","Corresponde apenas a despesas não recorrentes.","É constituído exclusivamente por estoques."],1,"A operação descontinuada envolve importante linha separada de negócios, área geográfica relevante ou situação equivalente prevista no CPC 31."]
+];
 
-    button {
-      font-family: inherit;
-      touch-action: manipulation;
-    }
+let atual=0,sel=null,respondida=false,pontos=0,respostas=[];
 
-    .app {
-      width: 100%;
-      max-width: 720px;
-      min-height: 100vh;
-      margin: 0 auto;
-      background: #f7f9fc;
-      box-shadow: 0 0 35px rgba(0, 0, 0, 0.35);
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      padding: 18px 15px 14px;
-      color: white;
-      text-align: center;
-      background: linear-gradient(
-        135deg,
-        var(--azul-escuro),
-        var(--azul)
-      );
-    }
-
-    header h1 {
-      margin: 0 0 6px;
-      font-size: 20px;
-      line-height: 1.25;
-    }
-
-    header p {
-      margin: 0;
-      color: #dbe7f7;
-      font-size: 13px;
-      line-height: 1.4;
-    }
-
-    .progress-area {
-      width: 100%;
-      height: 9px;
-      overflow: hidden;
-      background: #d9e2ef;
-    }
-
-    .progress-bar {
-      width: 0;
-      height: 100%;
-      background: var(--amarelo);
-      transition: width 0.3s ease;
-    }
-
-    main {
-      padding: 15px;
-    }
-
-    .screen {
-      display: none;
-    }
-
-    .screen.active {
-      display: block;
-    }
-
-    .card {
-      padding: 18px;
-      background: white;
-      border: 1px solid #dce5f0;
-      border-radius: 18px;
-      box-shadow: 0 8px
+function tela(id){document.querySelectorAll(".tela").forEach(x=>x.classList.remove("ativa"));document.getElementById(id).classList.add("ativa");scrollTo(0,0)}
+function iniciar(){atual=0;sel=null;respondida=false;pontos=0;respostas=[];tela("quiz");render()}
+function render(){
+ const x=q[atual];numero.textContent=`Questão ${atual+1} de ${q.length}`;enunciado.textContent=x[0];alternativas.innerHTML="";
+ x[1].forEach((a,i)=>{let b=document.createElement("button");b.className="alt";b.innerHTML=`<b>${String.fromCharCode(65+i)})</b> ${a}`;b.onclick=()=>selecionar(i);alternativas.appendChild(b)});
+ sel=null;respondida=false;comentario.className="com";comentario.innerHTML="";confirmar.disabled=false;avancar.disabled=true;voltar.disabled=atual===0;
+ if(respostas[atual])restaurar(respostas[atual]);barra.style.width=(respostas.filter(Boolean).length/q.length*100)+"%";
+}
+function selecionar(i){if(respondida)return;sel=i;document.querySelectorAll(".alt").forEach((b,n)=>b.classList.toggle("sel",n===i))}
+function confirmar(){
+ if(sel===null){alert("Selecione uma alternativa.");return}
+ const certa=q[atual][2],acertou=sel===certa;if(acertou)pontos++;
+ respostas[atual]={sel,certa,acertou};corrigir(sel,certa,acertou,q[atual][3]);
+}
+function corrigir(s,c,a,txt){
+ respondida=true;let bs=document.querySelectorAll(".alt");bs.forEach(b=>b.disabled=true);bs[c].classList.add("ok");if(!a)bs[s].classList.add("no");
+ comentario.className="com show "+(a?"ok":"no");comentario.innerHTML=a?`<b>Resposta correta!</b><br><br>${txt}`:`<b>Resposta incorreta.</b><br><br>Gabarito: <b>${String.fromCharCode(65+c)}</b>.<br><br>${txt}`;
+ confirmar.disabled=true;avancar.disabled=false;
+}
+function restaurar(r){sel=r.sel;corrigir(r.sel,r.certa,r.acertou,q[atual][3])}
+function proxima(){if(!respondida)return;if(atual<q.length-1){atual++;render()}else finalizar()}
+function anterior(){if(atual>0){atual--;render()}}
+function finalizar(){
+ barra.style.width="100%";let p=Math.round(pontos/q.length*100);nota.textContent=`${pontos}/${q.length}`;percentual.textContent=`${p}% de aproveitamento`;
+ mensagem.textContent=pontos===10?"Excelente! Você dominou o conteúdo.":pontos>=8?"Ótimo desempenho!":pontos>=6?"Bom resultado. Revise os erros.":"Reforce o conteúdo e tente novamente.";
+ detalhes.innerHTML="<h3>Resumo</h3>";respostas.forEach((r,i)=>{let d=document.createElement("div");d.className="item "+(r.acertou?"ok":"no");d.innerHTML=`<b>Questão ${i+1}:</b> ${r.acertou?"Acertou":"Errou"}<br>Sua resposta: <b>${String.fromCharCode(65+r.sel)}</b> | Gabarito: <b>${String.fromCharCode(65+r.certa)}</b>`;detalhes.appendChild(d)});
+ tela("resultado");
+}
+function inicio(){barra.style.width="0";tela("inicio")}
+</script>
+</body>
+</html>
